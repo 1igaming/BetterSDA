@@ -1,0 +1,128 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SteamDesktopAuthenticator.MacGui.MainWindow"
+        Width="900"
+        Height="670"
+        MinWidth="640"
+        MinHeight="420"
+        Title="Better SDA - Better Steam Desktop Authenticator">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="0" RowSpacing="14">
+    <Border Classes="card" Grid.RowSpan="3" />
+
+    <Border Grid.Row="0" Classes="hero" Margin="16,16,16,0">
+      <StackPanel Spacing="2">
+        <TextBlock Text="Better SDA" FontSize="24" FontWeight="Bold" />
+      </StackPanel>
+    </Border>
+
+    <TabControl Grid.Row="1" Margin="16,8,16,0">
+      <TabItem Header="Steam Guard">
+        <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12" Margin="2">
+          <TextBlock Grid.Row="0" Classes="muted" Text="maFiles path or .maFile path" />
+          <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+            <TextBox x:Name="MaFilesPathTextBox" Watermark="Path to maFiles directory or account .maFile" TextChanged="MaFilesPathTextBox_TextChanged" />
+            <Button Grid.Column="1" Content="Browse Folder..." Click="BrowseFolder_Click" />
+            <Button Grid.Column="2" Content="Browse .maFile..." Click="BrowseMaFile_Click" />
+            <Button Grid.Column="3" Classes="accent" Content="Load" Click="Load_Click" />
+          </Grid>
+
+          <Grid Grid.Row="2" RowDefinitions="Auto,*" RowSpacing="10">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+              <TextBox x:Name="PasskeyTextBox" PasswordChar="*" Watermark="Passkey (only if encrypted)" />
+              <Button Grid.Column="1" Content="Reload" Click="Load_Click" />
+              <Button Grid.Column="2" Classes="accent" Content="Copy Code" Click="CopyCode_Click" />
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="2*,3*" ColumnSpacing="10">
+              <Border Classes="card" Padding="8">
+                <ListBox x:Name="AccountsListBox" SelectionChanged="AccountsListBox_SelectionChanged" />
+              </Border>
+
+              <Border Grid.Column="1" Classes="card" Padding="12">
+                <StackPanel Spacing="10">
+                  <TextBlock Text="Selected Account" FontWeight="SemiBold" Classes="muted" />
+                  <TextBlock x:Name="SelectedAccountText" Text="-" />
+                  <TextBlock Text="Steam Guard Code" FontWeight="SemiBold" />
+                  <TextBlock x:Name="CodeText"
+                             Text="------"
+                             FontSize="48"
+                             FontWeight="Bold"
+                             Foreground="#36D881"
+                             Cursor="Hand"
+                             ToolTip.Tip="Click to copy"
+                             PointerPressed="CodeText_PointerPressed" />
+                  <ProgressBar x:Name="CodeProgressBar" Minimum="0" Maximum="30" Height="10" />
+                  <TextBlock x:Name="StatusText" Text="Ready." Classes="muted" />
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Grid>
+        </Grid>
+      </TabItem>
+
+      <TabItem Header="TOTP Vault">
+        <Grid RowDefinitions="Auto,*,Auto,*" RowSpacing="12" Margin="2">
+          <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="8">
+            <Button Content="Import QR Image..." Click="ImportTotpQr_Click" />
+            <Button Grid.Column="1" Content="Add / Update" Classes="accent" Click="AddOrUpdateTotp_Click" />
+            <Button Grid.Column="2" Content="Delete Selected" Click="DeleteTotp_Click" />
+            <Button Grid.Column="3" Content="Copy Code" Classes="accent" HorizontalAlignment="Right" Click="CopyTotpCode_Click" />
+          </Grid>
+
+          <Grid Grid.Row="1" ColumnDefinitions="2*,3*" ColumnSpacing="10">
+            <Border Classes="card" Padding="8">
+              <ListBox x:Name="TotpListBox" SelectionChanged="TotpListBox_SelectionChanged" />
+            </Border>
+
+            <Border Grid.Column="1" Classes="card" Padding="12">
+              <StackPanel Spacing="8">
+                <TextBlock Text="Selected TOTP Entry" FontWeight="SemiBold" Classes="muted" />
+                <TextBlock x:Name="TotpSelectedLabelText" Text="-" />
+                <TextBlock Text="Current Code" FontWeight="SemiBold" />
+                <TextBlock x:Name="TotpCodeText"
+                           Text="------"
+                           FontSize="48"
+                           FontWeight="Bold"
+                           Foreground="#36D881"
+                           Cursor="Hand"
+                           ToolTip.Tip="Click to copy"
+                           PointerPressed="TotpCodeText_PointerPressed" />
+                <ProgressBar x:Name="TotpProgressBar" Minimum="0" Maximum="30" Height="10" />
+                <TextBlock x:Name="TotpStatusText" Text="Ready." Classes="muted" />
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <TextBlock Grid.Row="2" Text="Entry details" FontWeight="SemiBold" />
+
+          <Grid Grid.Row="3" ColumnDefinitions="2*,2*,3*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+            <TextBlock Text="Label" Classes="muted" />
+            <TextBlock Grid.Column="1" Text="Issuer" Classes="muted" />
+            <TextBlock Grid.Column="2" Text="Secret (Base32)" Classes="muted" />
+
+            <TextBox x:Name="TotpLabelTextBox" Grid.Row="1" Watermark="Example: Work GitHub" />
+            <TextBox x:Name="TotpIssuerTextBox" Grid.Row="1" Grid.Column="1" Watermark="Example: GitHub" />
+            <TextBox x:Name="TotpSecretTextBox" Grid.Row="1" Grid.Column="2" Watermark="Base32 secret" />
+
+            <TextBlock Grid.Row="2" Text="Code digits" Classes="muted" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="Period (seconds)" Classes="muted" />
+            <TextBlock Grid.Row="2"
+                       Grid.Column="2"
+                       Classes="muted"
+                       Text="Most providers use 6 digits / 30s. Use 8 digits only when your provider explicitly requires it."
+                       TextWrapping="Wrap" />
+
+            <NumericUpDown x:Name="TotpDigitsNumeric" Grid.Row="3" Minimum="6" Maximum="8" Value="6" FormatString="0" />
+            <NumericUpDown x:Name="TotpPeriodNumeric" Grid.Row="3" Grid.Column="1" Minimum="15" Maximum="90" Value="30" FormatString="0" />
+          </Grid>
+        </Grid>
+      </TabItem>
+    </TabControl>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="16,0,16,16">
+      <TextBlock Classes="muted" Text="Security note: this desktop workflow reduces 2FA security on compromised hosts." VerticalAlignment="Center" />
+      <TextBlock Grid.Column="1" Classes="muted" Text="Sponsored by" VerticalAlignment="Center" />
+      <Button Grid.Column="2" Classes="link" Content="https://sbox.trading" Click="SponsorLink_Click" />
+    </Grid>
+  </Grid>
+</Window>

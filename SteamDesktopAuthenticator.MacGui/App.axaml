@@ -1,0 +1,82 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             RequestedThemeVariant="Dark"
+             x:Class="SteamDesktopAuthenticator.MacGui.App">
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="Window">
+      <Setter Property="Background">
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+          <GradientStop Color="#070B12" Offset="0" />
+          <GradientStop Color="#0D1320" Offset="0.45" />
+          <GradientStop Color="#0B101A" Offset="1" />
+        </LinearGradientBrush>
+      </Setter>
+      <Setter Property="Foreground" Value="#E5EEF5" />
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#80203346" />
+      <Setter Property="BorderBrush" Value="#665B7288" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
+    <Style Selector="Border.hero">
+      <Setter Property="Background" Value="#66243A54" />
+      <Setter Property="BorderBrush" Value="#806D8AA6" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Opacity" Value="0.8" />
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#A01A2536" />
+      <Setter Property="Foreground" Value="#E5E7EB" />
+      <Setter Property="BorderBrush" Value="#50647A90" />
+    </Style>
+
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="#1FA866" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderBrush" Value="#38D083" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Foreground" Value="#22C55E" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="#7A0F1826" />
+      <Setter Property="BorderBrush" Value="#5A4A6178" />
+    </Style>
+
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="#5A0E1723" />
+      <Setter Property="BorderBrush" Value="#5A4A6178" />
+    </Style>
+
+    <Style Selector="ProgressBar">
+      <Setter Property="Foreground" Value="#22C55E" />
+      <Setter Property="Background" Value="#40111A2A" />
+    </Style>
+
+    <Style Selector="TabControl">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style Selector="NumericUpDown">
+      <Setter Property="Background" Value="#7A0F1826" />
+      <Setter Property="BorderBrush" Value="#5A4A6178" />
+    </Style>
+  </Application.Styles>
+</Application>
