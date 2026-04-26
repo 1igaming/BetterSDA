@@ -1,131 +1,92 @@
 # Better SDA
 
-Better Steam Desktop Authenticator with native desktop GUI builds for macOS and Windows, Steam Guard code generation, and a built-in TOTP vault.
+Better SDA is a modern desktop authenticator based on Steam Desktop Authenticator, with polished cross-platform builds for macOS and Windows.
 
-> This project is not affiliated with Valve, Steam, or Scrap.TF.
+It includes Steam Guard code management, a full TOTP vault, QR image import, and clean one-command release packaging.
 
-## What this project is
+> Better SDA is not affiliated with Valve, Steam, or Scrap.TF.
 
-The original SDA desktop app is Windows-only (`WinForms`).  
-This repository keeps the original code and adds:
+## Highlights
 
-- `SteamDesktopAuthenticator.MacGui` - native-style Avalonia GUI for macOS
-- `SteamDesktopAuthenticator.MacCli` - cross-platform CLI helper
-- macOS packaging pipeline (`.app` + `.dmg`)
+- Modern desktop GUI (`Avalonia`) for macOS and Windows
+- Steam Guard support for:
+  - `maFiles` + `manifest.json`
+  - folders containing plaintext `.maFile` files
+  - single `.maFile` files
+- Persistent stacked `.maFile` loading across restarts
+- TOTP vault with labels, issuer support, editable settings, and QR image import
+- Click-to-copy for Steam Guard and TOTP codes
+- Branded, signed, release-ready packaging scripts
 
-## Features
+## Quick Start
 
-### Steam Guard
-
-- Load from:
-  - a `maFiles` directory with `manifest.json`
-  - a directory containing plaintext `.maFile` files
-  - a single plaintext `.maFile`
-- Add `.maFile` files incrementally; selected files are stacked and persisted across restarts
-- Generate current Steam Guard code
-- Live refresh timer and progress indicator
-- One-click copy to clipboard
-- Passkey support for encrypted manifest workflows
-
-### TOTP Vault
-
-- Add and edit entries with:
-  - label
-  - issuer
-  - secret
-  - digits (6-8)
-  - period
-- Import TOTP from QR images or screenshots (`otpauth://` QR payload)
-- Live TOTP generation with progress timer
-- Copy current TOTP code to clipboard
-- Local JSON storage for vault entries on macOS
-
-## Security notes
-
-- Running an authenticator on the same desktop used for browsing and downloads is inherently risky.
-- If the machine is compromised, 2FA secrets can be exposed.
-- Use strong device security, disk encryption, and regular backups.
-- Back up your Steam recovery / revocation data and `maFiles`.
-
-A static source audit summary is included in `SECURITY_AUDIT.md`.
-
-## Project layout
-
-- `Steam Desktop Authenticator` - original Windows app
-- `lib/SteamAuth` - Steam auth library dependency
-- `SteamDesktopAuthenticator.MacGui` - macOS GUI app
-- `SteamDesktopAuthenticator.MacCli` - CLI app
-- `scripts/build-macos-dmg.sh` - macOS app + DMG packaging script
-- `scripts/build-windows-release.sh` - Windows zip packaging script
-
-## Build requirements
-
-- macOS 12+ (for running packaging scripts)
-- .NET SDK 8+ (tested with newer SDKs)
-
-## Local run
-
-GUI:
+Run the GUI:
 
 ```bash
 dotnet run --project SteamDesktopAuthenticator.MacGui
 ```
 
-CLI examples:
+Run the CLI:
 
 ```bash
 dotnet run --project SteamDesktopAuthenticator.MacCli -- list --mafiles-path "/path/to/maFiles"
 dotnet run --project SteamDesktopAuthenticator.MacCli -- code --account "accountNameOrSteamId" --mafiles-path "/path/to/maFiles" --passkey "your-passkey"
 ```
 
-## Build macOS release
+## Build Releases
 
-Apple Silicon:
+Build macOS DMG (Apple Silicon):
 
 ```bash
 ./scripts/build-macos-dmg.sh osx-arm64
 ```
 
-Intel:
+Build macOS DMG (Intel):
 
 ```bash
 ./scripts/build-macos-dmg.sh osx-x64
 ```
 
-Output:
-
-- `dist/BetterSDA-<rid>.app`
-- `dist/BetterSDA.app` (arm64 convenience copy)
-- `dist/BetterSDA-macOS-<rid>.dmg`
-
-## Build Windows release
+Build Windows package:
 
 ```bash
 ./scripts/build-windows-release.sh win-x64
 ```
 
-Output:
-
-- `dist/BetterSDA-win-x64/BetterSDA.exe`
-- `dist/BetterSDA-win-x64.zip`
-
-## Build latest-only release set
+Build a clean latest-only set (recommended):
 
 ```bash
 ./scripts/build-latest-release.sh
 ```
 
-This removes old artifacts in `dist` first, then builds the latest macOS (arm64/x64) and Windows releases.
+This clears old `dist` artifacts first, then produces:
 
-## First launch on macOS
+- `BetterSDA-macOS-osx-arm64.dmg`
+- `BetterSDA-macOS-osx-x64.dmg`
+- `BetterSDA-win-x64.zip`
+- `SHA256SUMS.txt`
 
-If Gatekeeper blocks the first run:
+## Repository Layout
+
+- `Steam Desktop Authenticator` - original SDA Windows code
+- `SteamDesktopAuthenticator.MacGui` - Better SDA desktop GUI
+- `SteamDesktopAuthenticator.MacCli` - CLI utilities
+- `lib/SteamAuth` - Steam auth library
+- `scripts/` - macOS + Windows release build scripts
+
+## macOS First Launch
+
+If Gatekeeper blocks launch:
 
 ```bash
 xattr -dr com.apple.quarantine "/Applications/BetterSDA.app"
 ```
 
-or right-click the app and choose **Open**.
+Or right-click the app and select **Open**.
+
+## Security Reminder
+
+Desktop authenticators increase risk on compromised systems. Use strong system security, encrypted storage, and maintain Steam recovery backups.
 
 ## Sponsorship
 
